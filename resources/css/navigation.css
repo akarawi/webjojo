@@ -1,0 +1,89 @@
+/* Reset บางส่วน */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background-color: #212121; /* สีเข้ม */
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    transition: background-color 0.3s;
+}
+
+/* เปลี่ยนสีเมื่อ scroll */
+.navbar.scrolled {
+    background-color: #111;
+}
+
+/* Logo */
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.logo:hover {
+    color: #4CAF50;
+}
+
+/* Right section */
+.navbar-right {
+    display: flex;
+    align-items: center; /* ทำให้ username และปุ่มอยู่แนวเดียว */
+    gap: 12px;
+}
+
+/* Username */
+.username {
+    font-weight: bold;
+    color: #ffffff;
+    margin-right: 8px;
+    white-space: nowrap; /* ป้องกันการขึ้นบรรทัดใหม่ */
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ff0000;
+    color: #ffffff;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.btn:hover {
+    background-color: #a00000;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Logout Form */
+.logout-form {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}

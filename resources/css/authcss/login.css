@@ -1,0 +1,120 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* สีหลัก */
+:root {
+    --primary: #2e7d32;      /* เขียวเข้มธรรมชาติ */
+    --secondary: #1b5e20;    /* เขียวเข้มลึก */
+    --accent: #81c784;       /* เขียวอ่อนสดชื่น */
+    --dark: #0f2415;         /* เขียวดำลึก */
+    --text-light: #f5f5f5;
+    --error-color: #e53935;
+    --success-color: #43a047;
+}
+
+/* Body */
+body {
+    background: linear-gradient(135deg, #dcedc8, #a5d6a7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Login Container */
+.login-container {
+    background: #f5f5f5;
+    padding: 40px 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    width: 350px;
+    text-align: center;
+}
+
+.login-container h2 {
+    color: var(--primary);
+    margin-bottom: 25px;
+    font-size: 2em;
+}
+
+/* Errors */
+.errors {
+    background: #ffebee;
+    color: var(--error-color);
+    border: 1px solid #e53935;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.errors ul {
+    list-style: none;
+}
+
+.success {
+    background: #e8f5e9;
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Form */
+.login-container form input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+.login-container form button {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-container form button:hover {
+    background: var(--secondary);
+}
+
+/* Register link */
+.register-link {
+    margin-top: 20px;
+    font-size: 0.95em;
+}
+
+.register-link a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-container {
+        width: 90%;
+        padding: 30px 20px;
+    }
+
+    .login-container h2 {
+        font-size: 1.8em;
+    }
+}
