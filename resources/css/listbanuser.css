@@ -1,0 +1,190 @@
+/* ============================= */
+/* Reset & Base Layout */
+/* ============================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Roboto', sans-serif;
+}
+
+body {
+    background-color: #f2f4f7;
+    color: #333;
+}
+
+/* Layout */
+.main-layout {
+    margin-top: 60px;
+    display: flex;
+    min-height: calc(100vh - 60px);
+}
+
+/* Content */
+.content {
+    margin-left: 240px;
+    flex: 1;
+    padding: 30px 40px;
+    transition: 0.3s ease;
+}
+
+.content h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+/* Sidebar Hidden */
+.content.expanded {
+    margin-left: 0 !important;
+}
+
+/* ============================= */
+/* Recent Activity Box */
+/* ============================= */
+.recent-activity {
+    margin-top: 20px;
+    background-color: #fff;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    overflow-x: auto;
+}
+
+.recent-activity h2 {
+    margin-bottom: 20px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #222;
+}
+
+/* ============================= */
+/* Table Styles */
+/* ============================= */
+.recent-activity table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.recent-activity thead {
+    background: linear-gradient(90deg, #ff0000, #a80101);
+    color: #ffffff;
+}
+
+.recent-activity th {
+    padding: 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.recent-activity td {
+    padding: 14px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 0.95rem;
+    color: #444;
+    text-align: center;
+}
+
+.recent-activity tbody tr:hover {
+    background: #ffe8e8;
+    transition: 0.2s;
+}
+
+/* ============================= */
+/* Action Buttons */
+/* ============================= */
+.action-wrapper {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.action-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    transition: 0.25s;
+}
+
+/* Edit */
+.action-btn.edit {
+    background: #28a745;
+    box-shadow: 0 3px 8px rgba(40,167,69,0.3);
+}
+
+.action-btn.edit:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+/* Delete */
+.action-btn.delete {
+    background: #dc3545;
+    box-shadow: 0 3px 8px rgba(220,53,69,0.3);
+}
+
+.action-btn.delete:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+}
+
+/* BAN */
+.action-btn.ban {
+    background: #ff9800;
+    box-shadow: 0 3px 8px rgba(255,152,0,0.3);
+}
+
+.action-btn.ban:hover {
+    background: #e68900;
+    transform: translateY(-2px);
+}
+
+/* ============================= */
+/* Responsive */
+/* ============================= */
+@media (max-width: 992px) {
+    .content {
+        margin-left: 200px;
+        padding: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-layout {
+        flex-direction: column;
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .recent-activity table,
+    .recent-activity th,
+    .recent-activity td {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .recent-activity th,
+    .recent-activity td {
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+
+    .action-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+}

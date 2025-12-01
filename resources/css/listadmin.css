@@ -1,15 +1,18 @@
+/* ============================= */
 /* Reset และ Layout พื้นฐาน */
+/* ============================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Inter', 'Roboto', sans-serif;
 }
 
 body {
     background-color: #eef1f5;
 }
 
+/* Layout หลัก */
 .main-layout {
     margin-top: 55px;
     display: flex;
@@ -20,106 +23,131 @@ body {
 .content {
     margin-left: 220px;
     flex: 1;
-    padding: 25px 35px;
+    padding: 28px 38px;
     transition: 0.3s ease;
 }
 
-/* กรณี Sidebar ถูกซ่อน */
+/* Sidebar ซ่อน */
 .content.expanded {
     margin-left: 0 !important;
 }
-/* Recent Activity Wrapper */
+
+/* ============================= */
+/* กล่อง Recent Activity */
+/* ============================= */
 .recent-activity {
     margin-top: 20px;
     background-color: white;
     padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
     overflow-x: auto;
 }
 
 .recent-activity h2 {
     margin-bottom: 18px;
-    color: #333;
-    font-size: 1.3rem;
+    color: #222;
+    font-size: 1.35rem;
     font-weight: 700;
 }
 
+/* ============================= */
 /* Table */
 .recent-activity table {
     width: 100%;
     border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
 }
 
 .recent-activity thead {
-    background: #2A6BF2;
-    color: #fff;
+    background: linear-gradient(90deg, #0144c9, #001373);
+    color: #ffffff;
 }
 
 .recent-activity th {
-    padding: 12px;
+    padding: 14px;
     font-size: 0.95rem;
     font-weight: 600;
+    text-align: center;
 }
 
 .recent-activity td {
-    padding: 12px;
-    border-bottom: 1px solid #e6e6e6;
-    color: #333;
-    font-size: 0.93rem;
+    padding: 14px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 0.95rem;
+    color: #444;
     text-align: center;
 }
 
 .recent-activity tbody tr:hover {
-    background: #f3f7ff;
+    background: #e8eaff;
+    transition: 0.2s;
 }
 
-/* ปุ่มแก้ไข/ลบ */
+
+/* ============================= */
+/* Action Buttons */
 .action-wrapper {
     display: flex;
     gap: 10px;
+    justify-content: center;
 }
 
 .action-btn {
-    padding: 8px 14px;
+    padding: 8px 16px;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
-    font-size: 0.9rem;
-    color: white;
-    transition: 0.2s;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #ffffff;
+    transition: 0.25s;
 }
 
 /* ปุ่มแก้ไข */
 .action-btn.edit {
     background: #28a745;
+    box-shadow: 0 3px 10px rgba(40,167,69,0.25);
 }
 
 .action-btn.edit:hover {
     background: #218838;
+    transform: translateY(-2px);
 }
 
 /* ปุ่มลบ */
 .action-btn.delete {
     background: #dc3545;
+    box-shadow: 0 3px 10px rgba(220,53,69,0.25);
 }
 
 .action-btn.delete:hover {
     background: #c82333;
+    transform: translateY(-2px);
+}
+
+/* ปุ่ม BAN */
+.action-btn.ban {
+    background: #ff9800;
+    box-shadow: 0 3px 10px rgba(255,152,0,0.25);
+}
+
+.action-btn.ban:hover {
+    background: #e68900;
+    transform: translateY(-2px);
 }
 
 /* ============================= */
-/* Responsive Media Queries */
+/* Responsive */
 /* ============================= */
 
 /* Tablet */
 @media (max-width: 992px) {
     .content {
         margin-left: 180px;
-        padding: 20px;
-    }
-    .cards {
-        gap: 15px;
+        padding: 22px;
     }
 }
 
@@ -131,33 +159,27 @@ body {
 
     .content {
         margin-left: 0;
-        padding: 18px 12px;
-    }
-
-    .cards {
-        flex-direction: column;
-    }
-
-    .card {
-        flex: 1 1 100%;
+        padding: 18px;
     }
 
     .recent-activity table,
     .recent-activity th,
     .recent-activity td {
         font-size: 0.9rem;
-        padding: 9px;
+        padding: 10px;
     }
 }
 
 /* Small Mobile */
 @media (max-width: 480px) {
-    .card p {
-        font-size: 1.3rem;
-    }
-
     .recent-activity th,
     .recent-activity td {
-        padding: 7px;
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+
+    .action-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
     }
 }

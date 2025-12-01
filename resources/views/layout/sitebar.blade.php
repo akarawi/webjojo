@@ -4,9 +4,9 @@
     <div class="sidebar-section">
         <h3 class="sidebar-title collapsible">Users</h3>
         <ul class="sidebar-list collapsible-content">
-            <li><a href="{{ route('admin.listadmin') }}">ListAdminUser</a></li>
-            <li><a href="#">ListUser</a></li>
-            <li><a href="#">ListBanUser</a></li>
+            <li><a href="{{ route('listadmin') }}">ListAdminUser</a></li>
+            <li><a href="{{ route('listuser') }}">ListUser</a></li>
+            <li><a href="{{ route('listbanuser') }}">ListBanUser</a></li>
         </ul>
     </div>
 

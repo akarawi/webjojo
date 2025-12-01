@@ -22,7 +22,7 @@
                 <ul>
                     <li><a href="#home">หน้าแรก</a></li>
                     <li><a href="#services">บริการ</a></li>
-                    <li><a href="#products">หน้าร้านค้า</a></li>
+                    <li><a href="#services">หน้าร้านค้า</a></li>
                     <li><a href="#about">เกี่ยวกับเรา</a></li>
                     <li><a href="#contact">ติดต่อ</a></li>
                 </ul>
@@ -30,19 +30,19 @@
             <div class="nav-right">
         <!-- ถ้ายังไม่ล็อกอิน -->
         @guest
-            <a href="{{ route('auth.login') }}" class="btn-login">Login</a>
+            <a href="{{ route('login') }}" class="btn-login">Login</a>
         @endguest
 
         <!-- ถ้าล็อกอินแล้ว -->
         @auth
             <span class="username">{{ Auth::user()->username }}</span>
-            <a href="{{ route('auth.logout') }}" 
+            <a href="{{ route('logout') }}" 
                onclick="event.preventDefault(); document.getElementById('logout-form').submit();" 
                class="btn-logout">
                 Logout
             </a>
 
-            <form id="logout-form" action="{{ route('auth.logout') }}" method="POST" style="display:none;">
+            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
                 @csrf
             </form>
         @endauth

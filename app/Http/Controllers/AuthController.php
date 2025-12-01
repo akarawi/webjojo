@@ -24,6 +24,12 @@ class AuthController extends Controller
     // บันทึกข้อมูล Register
     public function register(Request $request)
     {
+        // กำหนดข้อความ Validation แบบ custom
+        $messages = [
+            'email.unique' => 'อีเมลนี้ถูกใช้งานแล้ว กรุณาใช้อีเมลอื่น',
+            'username.unique' => 'Username นี้ถูกใช้งานแล้ว',
+            'password.confirmed' => 'รหัสผ่านไม่ตรงกัน',
+        ];
         $request->validate([
             'username' => 'required|string|max:255|unique:users,username',
             'firstname' => 'required|string|max:255',
@@ -31,7 +37,7 @@ class AuthController extends Controller
             'phonenumber' => 'required|string|max:20',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:5|confirmed',
-        ]);
+        ],$messages);
 
         User::create([
             'username' => $request->username,
@@ -45,6 +51,7 @@ class AuthController extends Controller
         return redirect('/login')->with('success', 'สมัครสมาชิกสำเร็จ!');
     }
 
+    //ระบบ login
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -73,6 +80,7 @@ class AuthController extends Controller
         ]);
     }
 
+    //ระบบ  logout
     public function logout(Request $request)
     {
         Auth::logout();

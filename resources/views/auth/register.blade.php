@@ -26,7 +26,7 @@
             </div>
         @endif
 
-        <form action="{{ route('auth.registercreate') }}" method="POST">
+        <form action="{{ route('registercreate') }}" method="POST">
             @csrf
             <input type="text" name="username" placeholder="UserName" value="{{ old('username') }}" required>
             <input type="text" name="firstname" placeholder="FirstName" value="{{ old('firstname') }}" required>

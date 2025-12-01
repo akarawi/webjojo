@@ -25,7 +25,7 @@
         </div>
     @endif
 
-    <form action="{{ route('auth.loginpost') }}" method="POST">
+    <form action="{{ route('loginpost') }}" method="POST">
         @csrf
         <input type="email" name="email" placeholder="Email" value="{{ old('email') }}" required>
         <input type="password" name="password" placeholder="Password" required>
@@ -33,7 +33,7 @@
     </form>
 
     <div class="register-link">
-        Don't have an account? <a href="{{ route('auth.register') }}">Register</a>
+        Don't have an account? <a href="{{ route('register') }}">Register</a>
     </div>
 </div>
 </body>
