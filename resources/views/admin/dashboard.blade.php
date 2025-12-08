@@ -16,7 +16,7 @@
     
     {{-- โครงสร้างหลัก: Sidebar และ Content --}}
     <div class="main-layout"> 
-        <aside>@include('layout.sitebar')</aside>
+        <aside>@include('layout.sitebar',['categories' => $category])</aside>
         
         {{-- Content --}}
         <div class="content">

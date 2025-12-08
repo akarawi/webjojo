@@ -65,7 +65,7 @@ class AuthController extends Controller
             $user = Auth::user();
 
             if ($user->role === 'admin') {
-                return redirect('/dashboard');
+                return redirect('/admin/dashboard');
             } elseif ($user->role === 'user') {
                 return redirect('/');
             } else {

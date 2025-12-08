@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Models\User;
+use App\Models\Category;
 
 use Illuminate\Http\Request;
 
@@ -11,24 +12,26 @@ class UserController extends Controller
     public function listadmin()
     {
         $users = User::where('role', 'admin')->get();
-        return view("admin.listuser_admin", compact("users"));
+         $category = Category::all();
+        return view("admin.listuser_admin", compact("users",'category'));
     }
 
     //แสดงรายการ user
     public function listuser()
-    {
+    {    $category = Category::all(); 
         $users = User::where('role', 'user')
             ->where('status', '!=', 'banned') // ไม่เอาผู้ใช้ที่ถูก banned
             ->get();
 
-        return view("admin.listuser", compact("users"));
+        return view("admin.listuser", compact("users",'category'));
     }
 
     //แสดงรายการ banuser
     public function listbanuser()
     {
+         $category = Category::all(); // ดึง categories
         $users = User::where('status', 'banned')->get();
-        return view("admin.listbanuser", compact("users"));
+        return view("admin.listbanuser", compact("users",'category'));
     }
 
     //func เปลี่ยน staatus user

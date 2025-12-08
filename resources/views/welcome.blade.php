@@ -8,7 +8,9 @@
     <link rel="stylesheet" href="style.css">
 
 </head>
+
 @vite(['resources/css/welcom.css'])
+
 <body>
     <!-- Header -->
     <header>
@@ -28,29 +30,29 @@
                 </ul>
             </nav>
             <div class="nav-right">
-        <!-- ถ้ายังไม่ล็อกอิน -->
-        @guest
-            <a href="{{ route('login') }}" class="btn-login">Login</a>
-        @endguest
+                <!-- ถ้ายังไม่ล็อกอิน -->
+                @guest
+                    <a href="{{ route('login') }}" class="btn-login">Login</a>
+                @endguest
 
-        <!-- ถ้าล็อกอินแล้ว -->
-        @auth
-            <span class="username">{{ Auth::user()->username }}</span>
-            <a href="{{ route('logout') }}" 
-               onclick="event.preventDefault(); document.getElementById('logout-form').submit();" 
-               class="btn-logout">
-                Logout
-            </a>
+                <!-- ถ้าล็อกอินแล้ว -->
+                @auth
+                    <span class="username">{{ Auth::user()->username }}</span>
+                    <a href="{{ route('logout') }}"
+                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                        class="btn-logout">
+                        Logout
+                    </a>
 
-            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
-                @csrf
-            </form>
-        @endauth
-    </div>
+                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
+                        @csrf
+                    </form>
+                @endauth
+            </div>
         </div>
     </header>
 
-     <!-- Hero Section -->
+    <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content">
             <h2>ช่วยให้บ้านและพื้นที่ของคุณสดชื่นขึ้น</h2>
@@ -119,9 +121,9 @@
     <section id="about" class="about">
         <h2>เกี่ยวกับเรา</h2>
         <p>
-            GreenGarden ร้านขายต้นไม้และผู้ให้บริการจัดสวนครบวงจร  
-            เราเริ่มต้นจากความรักในธรรมชาติ และต้องการให้ทุกคนมีพื้นที่สีเขียวในแบบของตัวเอง  
-            ทีมงานของเรามีประสบการณ์ด้านต้นไม้มากกว่า 10 ปี พร้อมแนะนำต้นไม้ที่เหมาะกับบ้าน  
+            GreenGarden ร้านขายต้นไม้และผู้ให้บริการจัดสวนครบวงจร
+            เราเริ่มต้นจากความรักในธรรมชาติ และต้องการให้ทุกคนมีพื้นที่สีเขียวในแบบของตัวเอง
+            ทีมงานของเรามีประสบการณ์ด้านต้นไม้มากกว่า 10 ปี พร้อมแนะนำต้นไม้ที่เหมาะกับบ้าน
             ไลฟ์สไตล์ และงบประมาณของคุณ
         </p>
     </section>

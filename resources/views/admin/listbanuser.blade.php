@@ -18,7 +18,7 @@
 
     {{-- โครงสร้างหลัก: Sidebar และ Content --}}
     <div class="main-layout">
-        <aside>@include('layout.sitebar')</aside>
+        <aside>@include('layout.sitebar',['categories' => $category])</aside>
 
         {{-- Content --}}
         <div class="content">
@@ -52,7 +52,7 @@
                                             <td>{{ $row->role}}</td>
                                             <td>
                                                 </form>
-                                                <form action="{{ route('admin.ChangeStatus', $row->id) }}" method="POST">
+                                                <form action="{{ route('ChangeStatus', $row->id) }}" method="POST">
                                                     @csrf
                                                     <button type="submit" class="action-btn ban"
                                                         onclick="return confirm('ยืนยันที่จะเปลี่ยนสถานะผู้ใช้นี้เป็น ACTIVE?')">

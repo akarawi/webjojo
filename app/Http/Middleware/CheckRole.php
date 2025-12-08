@@ -14,10 +14,10 @@ class CheckRole
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
 
-    public function handle($request, \Closure $next, $role)
+    public function handle($request, Closure $next, $role)
 {
     if(!Auth::check() || Auth::user()->role !== $role){
-        abort(403);
+        return redirect('/');
     }
     return $next($request);
 }

@@ -18,7 +18,7 @@
 
     {{-- โครงสร้างหลัก: Sidebar และ Content --}}
     <div class="main-layout">
-        <aside>@include('layout.sitebar')</aside>
+        <aside>@include('layout.sitebar',['categories' => $category])</aside>
 
         {{-- Content --}}
         <div class="content">
@@ -59,7 +59,7 @@
                                             </button></a>
 
                                         <!-- ปุ่มลบ -->
-                                        <form action="{{ route('admin.deleteUser', $row->id) }}" method="POST">
+                                        <form action="{{ route('deleteUser', $row->id) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="action-btn delete"
@@ -67,7 +67,7 @@
                                                 ลบ
                                             </button>
                                         </form>
-                                        <form action="{{ route('admin.ChangeStatus', $row->id) }}" method="POST">
+                                        <form action="{{ route('ChangeStatus', $row->id) }}" method="POST">
                                             @csrf
                                             <button type="submit" class="action-btn ban"
                                                 onclick="return confirm('ยืนยันที่จะเปลี่ยนสถานะผู้ใช้นี้เป็น BANNED?')">

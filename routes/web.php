@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -40,31 +42,49 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
 // ไปหน้า dashboard และตรวจสอบการ login ว่าเป็น admin ไหม
-Route::get('/dashboard', function () {
-    return view('admin.dashboard');
-})->middleware(['auth', 'role:admin'])->name('dashboard');
+Route::get('/admin/dashboard', [CategoryController::class, 'showDashboard'])
+    ->middleware(['auth', 'role:admin'])->name('dashboard');
+
+Route::get('/admin/createcategory', [CategoryController::class, 'create'])
+    ->middleware(['auth', 'role:admin'])->name('create.category');
+
+Route::post('/admin/store', [CategoryController::class, 'store'])
+    ->middleware(['auth', 'role:admin'])->name('store.category');
 
 // รายการ admin ในหน้าdashboard ตรวจสอบสิทธิด้วย middleware
-Route::get('/listadmin', [UserController::class, 'listadmin'])
+Route::get('/admin/listadmin', [UserController::class, 'listadmin'])
     ->name('listadmin')
     ->middleware(['auth', 'role:admin']);
 
-    // รายการ user ในหน้าdashboar ตรวจสอบสิทธิด้วย middleware
-Route::get('/listuser', [UserController::class, 'listuser'])
+// รายการ user ในหน้าdashboar ตรวจสอบสิทธิด้วย middleware
+Route::get('/admin/listuser', [UserController::class, 'listuser'])
     ->name('listuser')
     ->middleware(['auth', 'role:admin']);
 
-     // รายการ banuser ในหน้าdashboar ตรวจสอบสิทธิด้วย middleware
-Route::get('/listbanuser', [UserController::class, 'listbanuser'])
+// รายการ banuser ในหน้าdashboar ตรวจสอบสิทธิด้วย middleware
+Route::get('/admin/listbanuser', [UserController::class, 'listbanuser'])
     ->name('listbanuser')
     ->middleware(['auth', 'role:admin']);
 
-     // การเปลี่ยน status ของ user ตรวจสอบสิทธิด้วย middleware
+// การเปลี่ยน status ของ user ตรวจสอบสิทธิด้วย middleware
 Route::post('/admin/user/{id}/ChagneStatus', [UserController::class, 'ChangeStatus'])
     ->name('ChangeStatus')
     ->middleware(['auth', 'role:admin']);
 
-    // การลบ user ตรวจสอบสิทธิด้วย middleware
+// การลบ user ตรวจสอบสิทธิด้วย middleware
 Route::delete('/admin/user/{id}/delete', [UserController::class, 'deleteUser'])
     ->name('deleteUser')
     ->middleware(['auth', 'role:admin']);
+
+
+Route::get('/category/{id}', [CategoryController::class, 'showproduct'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('category.products');
+
+Route::get('/product/create', [ProductController::class, 'create'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('product.create');
+
+Route::post('/product/store', [ProductController::class, 'store'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('product.store');

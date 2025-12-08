@@ -18,7 +18,7 @@
 
     {{-- โครงสร้างหลัก: Sidebar และ Content --}}
     <div class="main-layout">
-        <aside>@include('layout.sitebar')</aside>
+        <aside>@include('layout.sitebar',['categories' => $category])</aside>
 
         {{-- Content --}}
         <div class="content">
@@ -59,7 +59,7 @@
                                             </button></a>
 
                                         <!-- ปุ่มลบ -->
-                                        <form action="{{ route('admin.deleteUser', $row->id) }}" method="POST">
+                                        <form action="{{ route('deleteUser', $row->id) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="action-btn delete"
