@@ -91,7 +91,7 @@
         {{-- Form เพิ่ม Category --}}
         <form action="{{ route('store.category') }}" method="POST">
             @csrf
-            <input type="text" name="name" placeholder="ชื่อ Category" required>
+            <input type="text" name="name" placeholder="ชื่อ Category" required maxlength="25">
             <button type="submit">เพิ่ม Category</button>
         </form>
 

@@ -1,13 +1,16 @@
-/* Reset และ Layout พื้นฐาน */
+/* ============================
+   GLOBAL RESET
+============================ */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Roboto', sans-serif;
+    font-family: "Poppins", sans-serif;
 }
 
 body {
-    background-color: #eef1f5;
+    background-color: #eef2f4;
+    overflow-x: hidden;
 }
 
 .main-layout {
@@ -16,134 +19,198 @@ body {
     min-height: calc(100vh - 55px);
 }
 
-/* Content */
+/* CONTENT */
 .content {
-    margin-left: 220px;
     flex: 1;
-    padding: 25px 35px;
-    transition: 0.3s ease;
+    margin-left: 220px;
+    padding: 30px 40px;
+    transition: 0.3s;
 }
 
-/* กรณี Sidebar ถูกซ่อน */
+/* ซ่อน sidebar */
 .content.expanded {
     margin-left: 0 !important;
 }
 
 
 /* ============================
-   GREEN MODERN TABLE STYLE
-   ============================ */
+   PAGE HEADER
+============================ */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
 
+.page-header h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #2f2f2f;
+}
+
+.page-header .highlight {
+    color: #27ae60;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+/* ปุ่ม Global */
+.btn-add,
+.btn-back {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    color: #fff !important;
+    text-decoration: none;
+    transition: 0.25s ease-in-out;
+}
+
+.btn-add {
+    background: #27ae60;
+}
+
+.btn-add:hover {
+    background: #1e8f50;
+}
+
+.btn-back {
+    background: #34495e;
+}
+
+.btn-back:hover {
+    background: #2c3e50;
+}
+
+
+/* ============================
+   TABLE DESIGN
+============================ */
 .table-container {
     width: 100%;
     overflow-x: auto;
-    padding: 20px;
 }
 
 .green-table {
     width: 100%;
     border-collapse: collapse;
-    font-family: "Poppins", sans-serif;
-    background: #ffffff;
-    border-radius: 12px;
+    background: #fff;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.09);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
 }
 
 /* Header */
 .green-table thead {
-    background: #30a86b;
-    color: white;
+    background: #26a65b;
+    color: #fff;
 }
 
 .green-table th {
-    padding: 14px 16px;
+    padding: 14px 18px;
     text-align: left;
     font-size: 15px;
-    letter-spacing: 0.5px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
 }
 
 /* Body */
 .green-table td {
-    padding: 12px 16px;
-    border-bottom: 1px solid #e8e8e8;
+    padding: 16px 18px;
     font-size: 14px;
     color: #333;
+    border-bottom: 1px solid #e6e6e6;
 }
 
-/* แถวสลับสี */
+/* Alternate Rows */
 .green-table tbody tr:nth-child(even) {
-    background: #f6fff8;
+    background: #f4fff6;
 }
 
-/* Hover */
+/* Hover Row */
 .green-table tbody tr:hover {
-    background: #e2ffe9;
+    background: #e9ffe8;
     transition: 0.2s;
 }
 
-/* ปุ่มใน table */
-.table-btn {
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 13px;
-    cursor: pointer;
-    text-decoration: none;
-    color: white;
-    transition: 0.2s;
+/* Image */
+.green-table img {
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
 
-.btn-edit {
-    background: #28a745;
-}
 
-.btn-edit:hover {
-    background: #208d3b;
-}
-
-.btn-delete {
-    background: #d9534f;
-}
-
-.btn-delete:hover {
-    background: #c14945;
-}
-
-/* ปุ่มเพิ่มสินค้า */
-.btn-add {
-    background: #2ecc71;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 14px;
-    margin-right: 10px;
-    transition: 0.25s;
-}
-
-.btn-add:hover {
-    background: #27ae60;
-}
-
-/* จัดปุ่มให้อยู่ขวาใน header */
-.page-header {
+/* ============================
+   TABLE BUTTONS
+============================ */
+.tool-cell {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.header-buttons {
-    display: flex;
-    align-items: center;
     gap: 10px;
 }
 
+.table-btn {
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-block;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: 0.2s;
+}
+
+/* Edit */
+.btn-edit {
+    background: #2ecc71;
+    color: white !important;
+}
+
+.btn-edit:hover {
+    background: #27ae60;
+}
+
+/* Delete */
+.btn-delete {
+    background: #e74c3c;
+    color: white !important;
+}
+
+.btn-delete:hover {
+    background: #c0392b;
+}
 
 
+/* ============================
+   EMPTY DATA BOX
+============================ */
+.empty-box {
+    margin-top: 20px;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    text-align: center;
+    color: #777;
+    font-size: 1.1rem;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ============================
+   RESPONSIVE
+============================ */
 @media (max-width: 992px) {
     .content {
         margin-left: 180px;
-        padding: 20px;
+        padding: 25px;
+    }
+
+    .page-header h1 {
+        font-size: 1.6rem;
     }
 }
 
@@ -154,20 +221,23 @@ body {
 
     .content {
         margin-left: 0;
-        padding: 18px 12px;
+        padding: 18px 15px;
     }
 
-    .recent-activity table,
-    .recent-activity th,
-    .recent-activity td {
-        font-size: 0.9rem;
-        padding: 9px;
+    .table-btn {
+        font-size: 12px;
+        padding: 6px 12px;
     }
 }
 
 @media (max-width: 480px) {
-    .recent-activity th,
-    .recent-activity td {
-        padding: 7px;
+    .page-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .header-buttons {
+        width: 100%;
+        justify-content: space-between;
     }
 }

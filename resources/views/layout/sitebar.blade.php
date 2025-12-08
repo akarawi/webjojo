@@ -17,7 +17,19 @@
                     <h3>Add Category +</h3>
                 </a></li>
             @foreach ($category as $row)
-                <li><a href="{{ route('category.products', $row->id) }}">{{ $row->name }}</a></li>
+                <li style="display: flex; justify-content: space-between; align-items: center;">
+
+                    {{-- ชื่อ Category --}}
+                    <a href="{{ route('category.products', $row->id) }}">
+                        {{ $row->name }}
+                    </a>
+                    <div>
+                        <a href="{{ route('edit.category', $row->id) }}" style="color: #00aaff; font-size: 14px;">Edit</a>
+                    <a href="{{ route('delete.category', $row->id) }}" onclick="return confirm('ต้องการลบหมวดหมู่นี้ไหม?')"
+                        style="color: red; font-size: 14px;">Delete</a>
+                    </div>
+            
+                </li>
             @endforeach
         </ul>
     </div>

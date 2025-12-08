@@ -43,13 +43,8 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 // ไปหน้า dashboard และตรวจสอบการ login ว่าเป็น admin ไหม
 Route::get('/admin/dashboard', [CategoryController::class, 'showDashboard'])
-    ->middleware(['auth', 'role:admin'])->name('dashboard');
-
-Route::get('/admin/createcategory', [CategoryController::class, 'create'])
-    ->middleware(['auth', 'role:admin'])->name('create.category');
-
-Route::post('/admin/store', [CategoryController::class, 'store'])
-    ->middleware(['auth', 'role:admin'])->name('store.category');
+    ->middleware(['auth', 'role:admin'])
+    ->name('dashboard');
 
 // รายการ admin ในหน้าdashboard ตรวจสอบสิทธิด้วย middleware
 Route::get('/admin/listadmin', [UserController::class, 'listadmin'])
@@ -67,7 +62,7 @@ Route::get('/admin/listbanuser', [UserController::class, 'listbanuser'])
     ->middleware(['auth', 'role:admin']);
 
 // การเปลี่ยน status ของ user ตรวจสอบสิทธิด้วย middleware
-Route::post('/admin/user/{id}/ChagneStatus', [UserController::class, 'ChangeStatus'])
+Route::post('/admin/user/{id}/ChangeStatus', [UserController::class, 'ChangeStatus'])
     ->name('ChangeStatus')
     ->middleware(['auth', 'role:admin']);
 
@@ -81,6 +76,29 @@ Route::get('/category/{id}', [CategoryController::class, 'showproduct'])
     ->middleware(['auth', 'role:admin'])
     ->name('category.products');
 
+Route::get('/admin/createcategory', [CategoryController::class, 'create'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('create.category');
+
+Route::post('/admin/store', [CategoryController::class, 'store'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('store.category');
+
+Route::get('/category/{id}/edit', [CategoryController::class, 'edit'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('edit.category');
+
+Route::post('/category/{id}/update', [CategoryController::class, 'update'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('update.category');
+
+Route::get('/category/{id}/delete', [CategoryController::class, 'destroy'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('delete.category');
+
+
+
+
 Route::get('/product/create', [ProductController::class, 'create'])
     ->middleware(['auth', 'role:admin'])
     ->name('product.create');
@@ -88,3 +106,16 @@ Route::get('/product/create', [ProductController::class, 'create'])
 Route::post('/product/store', [ProductController::class, 'store'])
     ->middleware(['auth', 'role:admin'])
     ->name('product.store');
+
+Route::get('/product/{id}/edit', [ProductController::class, 'edit'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('product.edit');
+
+Route::put('/product/{id}', [ProductController::class, 'update'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('product.update');
+
+Route::delete('/product/{id}/delete', [ProductController::class, 'destroy'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('product.delete');
+

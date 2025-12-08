@@ -24,7 +24,7 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|unique:category,name',
+            'name' => 'required|max:25|unique:category,name',
         ]);
 
         Category::create([
@@ -33,28 +33,32 @@ class CategoryController extends Controller
 
         return redirect()->route('dashboard')->with('success', 'เพิ่มหมวดหมู่สำเร็จ!');
     }
+    
+    public function edit($id){
+        $category = Category::findOrFail($id);
+        return view('admin.category.edit', compact('category'));
+    }
 
     // อัปเดต Category
-    public function update(Request $request, $id)
-    {
+
+    public function update(Request $request, $id){
         $request->validate([
-            'name' => 'required|unique:categories,name,' . $id,
+            'name' => 'required|unique:category,name,'.$id,
         ]);
 
         $category = Category::findOrFail($id);
         $category->name = $request->name;
         $category->save();
 
-        return redirect()->route('category.index')->with('success', 'แก้ไขหมวดหมู่สำเร็จ!');
+        return redirect()->route('dashboard')->with('success', 'แก้ไขหมวดหมู่สำเร็จ!');
     }
-
-    // ลบ Category
-    public function delete($id)
-    {
+    
+    //ลบ Category
+    public function destroy($id){
         $category = Category::findOrFail($id);
         $category->delete();
 
-        return redirect()->route('category.index')->with('success', 'ลบหมวดหมู่สำเร็จ!');
+        return redirect()->route('dashboard')->with('success', 'ลบหมวดหมู่สำเร็จ!');
     }
 
     public function showproduct($id)

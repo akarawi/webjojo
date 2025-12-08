@@ -59,7 +59,7 @@ input[type="text"],
 input[type="number"],
 input[type="file"],
 select {
-    width: 100%;
+    width: 95%;
     padding: 14px 16px;
     border: 1px solid var(--border-color);
     border-radius: 10px;

@@ -54,14 +54,21 @@
                         <tbody>
                             @foreach ($products as $product)
                                 <tr>
-                                    <td><img src="{{ $product->image }}" width="60"></td>
+                                    <td><img src="{{ asset('images/products/' . $product->image) }}" width="100" height="auto">
+                                    </td>
                                     <td>{{ $product->id }}</td>
                                     <td>{{ $product->name }}</td>
                                     <td>{{ number_format($product->price, 2) }}</td>
                                     <td>{{ $product->stock }}</td>
-                                    <td>
-                                        <a href="" class="table-btn btn-edit">แก้ไข</a>
-                                        <a href="" class="table-btn btn-delete" onclick="return confirm('ลบสินค้านี้?')">ลบ</a>
+                                    <td class="tool-cell">
+                                        <a href="{{ route('product.edit', $product->id) }}" class="table-btn btn-edit">แก้ไข</a>
+
+                                        <form action="{{ route('product.delete', $product->id) }}" method="POST"
+                                            onsubmit="return confirm('ยืนยันการลบสินค้า?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="table-btn btn-delete">ลบ</button>
+                                        </form>
                                     </td>
                                 </tr>
                             @endforeach
