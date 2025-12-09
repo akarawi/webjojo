@@ -22,9 +22,9 @@
             <nav>
                 <div class="menu-toggle">☰</div>
                 <ul>
-                    <li><a href="#home">หน้าแรก</a></li>
+                    <li><a href="{{ route('welcome') }}">หน้าแรก</a></li>
                     <li><a href="#services">บริการ</a></li>
-                    <li><a href="#services">หน้าร้านค้า</a></li>
+                    <li><a href="{{ route('storepage') }}">หน้าร้านค้า</a></li>
                     <li><a href="#about">เกี่ยวกับเรา</a></li>
                     <li><a href="#contact">ติดต่อ</a></li>
                 </ul>

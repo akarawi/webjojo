@@ -19,7 +19,12 @@ use App\Http\Controllers\ProductController;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('welcome');;
+
+// storepage อยู่นี่ แก้ตรงนี้นะ ไม่ได้ทำ controller ให้
+Route::get('/store', function () {
+    return view('storepage');
+})->name('storepage');
 
 // แสดงฟอร์ม Register
 Route::get('/register', [AuthController::class, 'registerPage'])
