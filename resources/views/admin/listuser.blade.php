@@ -18,7 +18,7 @@
 
     {{-- โครงสร้างหลัก: Sidebar และ Content --}}
     <div class="main-layout">
-        <aside>@include('layout.sitebar',['categories' => $category])</aside>
+        <aside>@include('layout.sitebar', ['categories' => $category])</aside>
 
         {{-- Content --}}
         <div class="content">
@@ -53,10 +53,9 @@
                                 <td>
                                     <div class="action-wrapper">
                                         <!-- ปุ่มแก้ไข -->
-                                        <a href="">
-                                            <button class="action-btn edit">
-                                                แก้ไข
-                                            </button></a>
+                                        <a href="{{ route('editUser', $row->id) }}">
+                                            <button class="action-btn edit">แก้ไข</button>
+                                        </a>
 
                                         <!-- ปุ่มลบ -->
                                         <form action="{{ route('deleteUser', $row->id) }}" method="POST">

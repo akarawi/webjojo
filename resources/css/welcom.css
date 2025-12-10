@@ -41,7 +41,11 @@ header {
     align-items: center;
 }
 
-
+.container img {
+    width: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
 
 .logo {
     font-size: 1.6em;
@@ -114,6 +118,101 @@ nav a:hover {
     background: var(--secondary);
 }
 
+/* Services Section */
+.services {
+    padding: 80px 0;
+    background: #f1f8f4; /* เขียวอ่อนแบบสวน */
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 2em;
+    margin-bottom: 40px;
+    color: var(--dark);
+}
+
+.service-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.service-card {
+    background: white;
+    width: 300px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.service-card img {
+    width: 80px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+/* Product Section */
+.products {
+    background: #ffffff;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.products h2 {
+    color: var(--dark);
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.products .subtitle {
+    color: #555;
+    font-size: 1.1em;
+    margin-bottom: 40px;
+}
+
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.product-card {
+    background: #f1f8f4;
+    width: 260px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.product-card img {
+    width: 100%;
+    max-width: 200px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.product-card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
 
 /* About */
 .about {

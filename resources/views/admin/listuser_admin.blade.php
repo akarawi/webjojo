@@ -53,7 +53,7 @@
                                 <td>
                                     <div class="action-wrapper">
                                         <!-- ปุ่มแก้ไข -->
-                                        <a href="">
+                                        <a href="{{ route('editUser', $row->id) }}">
                                             <button class="action-btn edit">
                                                 แก้ไข
                                             </button></a>

@@ -19,12 +19,15 @@ use App\Http\Controllers\ProductController;
 
 Route::get('/', function () {
     return view('welcome');
-})->name('welcome');;
+})->name('welcome');
+;
 
-// storepage อยู่นี่ แก้ตรงนี้นะ ไม่ได้ทำ controller ให้
-Route::get('/store', function () {
-    return view('storepage');
-})->name('storepage');
+// storepage 
+Route::get('/store', [CategoryController::class, 'getstorepage'])->name('storepage');
+Route::get('/store/category/{id}', [CategoryController::class, 'filterByCategory'])
+    ->name('fillter.category');
+
+
 
 // แสดงฟอร์ม Register
 Route::get('/register', [AuthController::class, 'registerPage'])
@@ -70,6 +73,17 @@ Route::get('/admin/listbanuser', [UserController::class, 'listbanuser'])
 Route::post('/admin/user/{id}/ChangeStatus', [UserController::class, 'ChangeStatus'])
     ->name('ChangeStatus')
     ->middleware(['auth', 'role:admin']);
+
+// หน้าแก้ไข user
+Route::get('/admin/user/edit/{id}', [UserController::class, 'edit'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('editUser');
+
+// อัปเดต user
+Route::put('/admin/user/update/{id}', [UserController::class, 'update'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('updateUser');
+
 
 // การลบ user ตรวจสอบสิทธิด้วย middleware
 Route::delete('/admin/user/{id}/delete', [UserController::class, 'deleteUser'])

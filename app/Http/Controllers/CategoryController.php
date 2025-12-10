@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Product;
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
@@ -33,17 +34,19 @@ class CategoryController extends Controller
 
         return redirect()->route('dashboard')->with('success', 'เพิ่มหมวดหมู่สำเร็จ!');
     }
-    
-    public function edit($id){
+
+    public function edit($id)
+    {
         $category = Category::findOrFail($id);
         return view('admin.category.edit', compact('category'));
     }
 
     // อัปเดต Category
 
-    public function update(Request $request, $id){
+    public function update(Request $request, $id)
+    {
         $request->validate([
-            'name' => 'required|unique:category,name,'.$id,
+            'name' => 'required|unique:category,name,' . $id,
         ]);
 
         $category = Category::findOrFail($id);
@@ -52,9 +55,10 @@ class CategoryController extends Controller
 
         return redirect()->route('dashboard')->with('success', 'แก้ไขหมวดหมู่สำเร็จ!');
     }
-    
+
     //ลบ Category
-    public function destroy($id){
+    public function destroy($id)
+    {
         $category = Category::findOrFail($id);
         $category->delete();
 
@@ -62,12 +66,29 @@ class CategoryController extends Controller
     }
 
     public function showproduct($id)
-{
-    $category = Category::all(); // sidebar ของ dashboard
-    $currentCategory = Category::findOrFail($id);
-    $products = $currentCategory->products;
+    {
+        $category = Category::all(); // sidebar ของ dashboard
+        $currentCategory = Category::findOrFail($id);
+        $products = $currentCategory->products;
 
-    return view('admin.category.product', compact('category', 'currentCategory', 'products'));
-}
+        return view('admin.category.product', compact('category', 'currentCategory', 'products'));
+    }
+
+
+    public function getstorepage()
+    {
+        $categories = Category::all();
+        $products = Product::all();  // ดึงสินค้าทั้งหมด หรือจะให้เป็น [] ก็ได้
+
+        return view('storepage', compact('categories', 'products'));
+    }
+
+    public function filterByCategory($id)
+    {
+        $categories = Category::all();
+        $products = Product::where('category_id', $id)->get();
+
+        return view('storepage', compact('categories', 'products'));
+    }
 
 }

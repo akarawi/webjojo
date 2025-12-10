@@ -67,4 +67,36 @@ class UserController extends Controller
         return back()->with('success', 'ลบผู้ใช้เรียบร้อยแล้ว');
     }
 
+
+    public function edit($id)
+{
+    $user = User::findOrFail($id);
+    return view('admin.useredit', compact('user'));
+}
+
+public function update(Request $request, $id)
+{
+    $request->validate([
+        'username' => 'required|max:50',
+        'fname' => 'required|max:50',
+        'lname' => 'required|max:50',
+        'phonenumber' => 'required|max:20',
+        'email' => 'required|email',
+        'role' => 'required'
+    ]);
+
+    $user = User::findOrFail($id);
+
+    $user->update([
+        'username' => $request->username,
+        'fname' => $request->fname,
+        'lname' => $request->lname,
+        'phonenumber' => $request->phonenumber,
+        'email' => $request->email,
+        'role' => $request->role
+    ]);
+
+    return redirect()->route('listuser')->with('success', 'แก้ไขข้อมูลสำเร็จ!');
+}
+
 }
