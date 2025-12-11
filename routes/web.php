@@ -22,6 +22,12 @@ Route::get('/', function () {
 })->name('welcome');
 ;
 
+
+Route::get('cartpage', function () {
+    return view('cartpage');
+})->name('cartpage');
+;
+
 // storepage 
 Route::get('/store', [CategoryController::class, 'getstorepage'])->name('storepage');
 Route::get('/store/category/{id}', [CategoryController::class, 'filterByCategory'])

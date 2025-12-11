@@ -7,6 +7,7 @@
     <title>GreenGarden | ร้านขายต้นไม้ & จัดสวน</title>
 
     <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -56,7 +57,11 @@
                         </li>
                     @endauth
                 </ul>
-
+                
+                <ul class="navbar-nav" style="padding-left: 20px">
+                    <li><a href="{{ route('cartpage') }}"><i class="bi bi-cart-fill" style="font-size: 25px; color:white;"></i></a></li>
+                
+                </ul>
             </div>
         </div>
     </nav>
