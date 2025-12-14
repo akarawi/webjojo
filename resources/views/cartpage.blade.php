@@ -57,136 +57,122 @@
                         </li>
                     @endauth
                 </ul>
-                
+
                 <ul class="navbar-nav" style="padding-left: 20px">
-                    <li><a href="{{ route('storepage') }}"><i class="bi bi-cart-fill" style="font-size: 25px; color:white;"></i></a></li>
-                
+                    <li><a href="{{ route('cartpage') }}"><i class="bi bi-cart-fill"
+                                style="font-size: 25px; color:white;"></i></a></li>
+
                 </ul>
             </div>
         </div>
     </nav>
 
     <main class="mt-5 pt-4">
-  {{-- ส่วนของตะกร้าอยู่นี้ --}}
+        {{-- ส่วนของตะกร้าอยู่นี้ --}}
         <!-- cartbox -->
         <div class="container py-5">
-    <div class="row g-4">
+            <div class="row g-4">
 
-        <!-- Left side -->
-        <div class="col-lg-8">
-            <div class="p-4 bg-white shadow rounded">
-                <div class="d-flex justify-content-between mb-4">
-                    <h4>Shopping Cart</h4>
-                    <h5 class="text-muted">3 Items</h5>
-                </div>
+                <!-- Left side -->
+                <div class="col-lg-8">
+                    <div class="p-4 bg-white shadow rounded">
+                        <div class="d-flex justify-content-between mb-4">
+                            <h4>Shopping Cart</h4>
 
-                <!-- ของชิ้นที่ 1 -->
-                <div class="d-flex align-items-center py-3 border-bottom">
-                    <img src="{{ asset('images/products/slide2.jpg') }}" class="rounded me-3" width="90"  height="80px">
+                        </div>
 
-                    <div class="flex-grow-1">
-                        <h6 class="mb-1 fw-bold">ต้นอลูมิไร</h6>
-                        <small class="text-muted">คำอธิบายวะ</small><br>
-                        <a href="#" class="text-danger small">Remove</a>
-                    </div>
+                        @if($cartItems->isEmpty())
+                            <p class="text-muted">ไม่มีสินค้าในตะกร้า</p>
+                        @else
+                            @foreach ($cartItems as $item)
+                                <div class="d-flex align-items-center py-3 border-bottom">
 
-                    <div class="d-flex align-items-center">
-                        <button class="btn btn-sm btn-outline-secondary">−</button>
-                        <input class="form-control mx-2 text-center" style="width: 55px;" value="1">
-                        <button class="btn btn-sm btn-outline-secondary">+</button>
-                    </div>
+                                    <img src="{{ asset('images/products/' . $item->product->image) }}" width="90"
+                                        class="rounded me-3">
 
-                    <div class="text-end ms-4">
-                        <p class="mb-0">10.00฿</p>
-                        <p class="fw-bold">10.00฿</p>
-                    </div>
-                </div>
-                <!-- ของชิ้นที่ 2 -->
-                <div class="d-flex align-items-center py-3 border-bottom">
-                    <img src="{{ asset('images/products/slide2.jpg') }}" class="rounded me-3" width="90"  height="80px">
+                                    <div class="flex-grow-1">
+                                        <h6>{{ $item->product->name }}</h6>
+                                        <p class="text-success">{{ number_format($item->price) }} ฿</p>
 
-                    <div class="flex-grow-1">
-                        <h6 class="mb-1 fw-bold">ต้นอลูมิไร</h6>
-                        <small class="text-muted">คำอธิบายวะ</small><br>
-                        <a href="#" class="text-danger small">Remove</a>
-                    </div>
+                                        <form action="{{ route('cart.remove', $item->id) }}" method="POST">
+                                            @csrf @method('DELETE')
+                                            <button class="btn btn-danger btn-sm">Remove</button>
+                                        </form>
+                                    </div>
 
-                    <div class="d-flex align-items-center">
-                        <button class="btn btn-sm btn-outline-secondary">−</button>
-                        <input class="form-control mx-2 text-center" style="width: 55px;" value="2">
-                        <button class="btn btn-sm btn-outline-secondary">+</button>
-                    </div>
+                                    <form action="{{ route('cart.update', $item->id) }}" method="POST">
+                                        @csrf
+                                        <input type="number" name="quantity" value="{{ $item->quantity }}" min="1"
+                                            max="{{ $item->product->stock }}" onchange="this.form.submit()"
+                                            class="form-control text-center" style="width:70px">
+                                    </form>
 
-                    <div class="text-end ms-4">
-                        <p class="mb-0">10.00฿</p>
-                        <p class="fw-bold">20.00฿</p>
-                    </div>
-                </div>
-                <!-- ของชิ้นที่ 3 -->
-                <div class="d-flex align-items-center py-3 border-bottom">
-                    <img src="{{ asset('images/products/slide2.jpg') }}" class="rounded me-3" width="90" height="80px">
+                                    <div class="ms-4 fw-bold">
+                                        {{ number_format($item->price * $item->quantity) }} ฿
+                                    </div>
+                                </div>
+                            @endforeach
+                        @endif
 
-                    <div class="flex-grow-1">
-                        <h6 class="mb-1 fw-bold">ต้นอลูมิไร</h6>
-                        <small class="text-muted">คำอธิบายวะ</small><br>
-                        <a href="#" class="text-danger small">Remove</a>
-                    </div>
 
-                    <div class="d-flex align-items-center">
-                        <button class="btn btn-sm btn-outline-secondary">−</button>
-                        <input class="form-control mx-2 text-center" style="width: 55px;" value="3">
-                        <button class="btn btn-sm btn-outline-secondary">+</button>
-                    </div>
-
-                    <div class="text-end ms-4">
-                        <p class="mb-0">10.00฿</p>
-                        <p class="fw-bold">30.00฿</p>
+                        <a href="{{ route('storepage') }}" class="text-primary d-block mt-3"
+                            style="text-decoration: none;">
+                            ← Continue Shopping
+                        </a>
                     </div>
                 </div>
 
+                <!-- RIGHT : สรุปราคา -->
+                <div class="col-lg-4">
+                    <div class="p-4 bg-white shadow rounded">
+                        <h5 class="mb-4">Order Summary</h5>
 
-                <a href="#" class="text-primary d-block mt-3" style="text-decoration: none;">
-                    ← Continue Shopping
-                </a>
+                        <div class="d-flex justify-content-between mb-2">
+                            <p>สินค้า {{ $totalQty }} ชิ้น</p>
+                            <span class="fw-bold">
+                                <span id="productTotal">{{ number_format($totalPrice) }}</span> ฿
+                            </span>
+                        </div>
+
+                        <hr>
+
+                        <label class="form-label">Shipping</label>
+                        <select class="form-select mb-3" id="shippingSelect" onchange="updateTotal()">
+                            <option value="35">ส่งธรรมดา - 35.00฿</option>
+                            <option value="70">ส่งด่วนพิเศษ - 70.00฿</option>
+                        </select>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>ค่าส่ง</span>
+                            <span class="fw-bold">
+                                <span id="shippingPrice">35</span> ฿
+                            </span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>ราคารวมทั้งหมด</span>
+                            <span class="fw-bold text-success">
+                                <span id="grandTotal"></span> ฿
+                            </span>
+                        </div>
+
+                        <form action="{{ route('checkout') }}" method="POST">
+                            @csrf
+                            <button class="btn btn-success w-100 py-2">
+                                ชำระสินค้า
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+
+
+
             </div>
         </div>
-
-        <!-- ช่องคิดตังด้านขวา -->
-        <div class="col-lg-4">
-            <div class="p-4 bg-white shadow rounded">
-                <h5 class="mb-4">Order Summary</h5>
-
-                <div class="d-flex justify-content-between mb-2">
-                    <p>item 3</p>
-                    <span class="fw-bold">60.00฿</span>
-                </div>
-
-                <hr>
-
-                <label class="form-label">Shipping</label>
-                <select class="form-select mb-3">
-                    <option selected>ส่งธรรมดา - 35.00฿</option>
-                    <option>ส่งด่วยพิเศษ - 70.00฿</option>
-                </select>
-
-                <label class="form-label">โค้ด ส่วนลด</label>
-                <input class="form-control mb-2" placeholder="Enter your code">
-                <button class="btn w-100 mb-3" style="background:#ff7f7f; color:white;">ใช้คูปอง</button>
-
-                <hr>
-
-                <div class="d-flex justify-content-between mb-3">
-                    <span>ราคารวม</span>
-                    <span class="fw-bold">60.00฿</span>
-                </div>
-
-                <button class="btn btn-primary w-100 py-2">ชำระสินค้า</button>
-            </div>
-        </div>
-
-    </div>
-</div>
-{{-- สิ้นสุดตรงนี้ละ --}}
+        {{-- สิ้นสุดตรงนี้ละ --}}
 
     </main>
 
@@ -234,6 +220,19 @@
         let myModal = new bootstrap.Modal(document.getElementById('imageModal'));
         myModal.show();
     }
+
+    const productTotal = {{ $totalPrice }};
+
+    function updateTotal() {
+        let shipping = document.getElementById('shippingSelect').value;
+        let grandTotal = productTotal + parseInt(shipping);
+
+        document.getElementById('shippingPrice').innerText = shipping;
+        document.getElementById('grandTotal').innerText = grandTotal.toLocaleString();
+    }
+
+    // เรียกครั้งแรกตอนโหลดหน้า
+    updateTotal();
 </script>
 
 </html>

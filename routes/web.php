@@ -5,6 +5,9 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\OrderController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -23,10 +26,19 @@ Route::get('/', function () {
 ;
 
 
-Route::get('cartpage', function () {
-    return view('cartpage');
-})->name('cartpage');
-;
+// web.php
+Route::middleware('auth')->group(function () {
+    Route::get('/cart', [CartController::class, 'index'])->name('cartpage');
+    Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
+    Route::post('/cart/update/{id}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
+});
+
+Route::post('/checkout', [OrderController::class, 'checkout'])
+    ->middleware('auth')
+    ->name('checkout');
+
+
 
 // storepage 
 Route::get('/store', [CategoryController::class, 'getstorepage'])->name('storepage');

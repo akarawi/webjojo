@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
+use App\Models\User;
 use App\Models\Product;
+use App\Models\Category;
+use App\Models\Order;
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
@@ -11,8 +13,28 @@ class CategoryController extends Controller
     // แสดงรายการ Category ทั้งหมด
     public function showDashboard()
     {
-        $category = Category::orderBy('id', 'desc')->get();
-        return view('admin.dashboard', compact('category'));
+        $category = Category::all();
+
+        $usersCount = User::where('role', 'user')->count();
+        $adminsCount = User::where('role', 'admin')->count();
+        $productsCount = Product::count();
+        $categoriesCount = Category::count();
+        $totalSales = Order::where('status', 'paid')->sum('total_price');
+
+        $orders = Order::with(['user', 'items.product'])
+            ->latest()
+            ->limit(10)
+            ->get();
+
+        return view('admin.dashboard', compact(
+            'category',
+            'usersCount',
+            'adminsCount',
+            'productsCount',
+            'categoriesCount',
+            'totalSales',
+            'orders'
+        ));
     }
 
     // แสดงหน้าเพิ่ม Category

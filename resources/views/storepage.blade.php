@@ -57,10 +57,13 @@
                         </li>
                     @endauth
                 </ul>
-                
+
                 <ul class="navbar-nav" style="padding-left: 20px">
-                    <li><a href="{{ route('cartpage') }}"><i class="bi bi-cart-fill" style="font-size: 25px; color:white;"></i></a></li>
-                
+
+                    {{-- cartpage --}}
+                    <li><a href="{{ route('cartpage') }}"><i class="bi bi-cart-fill"
+                                style="font-size: 25px; color:white;"></i></a></li>
+
                 </ul>
             </div>
         </div>
@@ -154,7 +157,12 @@
 
                                 <div class="d-flex justify-content-between">
                                     <a href="#" class="btn btn-outline-success btn-sm">Buy now</a>
-                                    <a href="#" class="btn btn-outline-success btn-sm">Add to cart</a>
+                                    <form action="{{ route('cart.add', $product->id) }}" method="POST">
+                                        @csrf
+                                        <button class="btn btn-outline-success btn-sm">
+                                            Add to cart
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
 
